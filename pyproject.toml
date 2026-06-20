@@ -1,0 +1,46 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "finsight-agent"
+version = "0.1.0"
+description = "An auditable, AI-powered financial decision agent built with LangChain and LangGraph"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "langchain>=0.3.20",
+  "langchain-openai>=0.3.8",
+  "langgraph>=0.3.5",
+  "numpy>=1.26",
+  "pandas>=2.2",
+  "pydantic>=2.8",
+  "python-dotenv>=1.0",
+  "streamlit>=1.42",
+  "yfinance>=0.2.54",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.3",
+  "pytest-cov>=6.0",
+  "ruff>=0.9",
+]
+
+[project.scripts]
+finsight = "finagent.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/finagent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
